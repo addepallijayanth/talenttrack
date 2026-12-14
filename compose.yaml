@@ -1,0 +1,21 @@
+# Optional: a local PostgreSQL for the "postgres" profile.
+#   docker compose up -d
+#   ./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: talenttrack
+      POSTGRES_USER: talenttrack
+      POSTGRES_PASSWORD: talenttrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - talenttrack-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talenttrack"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  talenttrack-db:

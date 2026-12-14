@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: talenttrack
+  datasource:
+    # Zero-setup default: a file-based H2 database under ./data, so data survives restarts.
+    # Use the "postgres" profile (application-postgres.yml) for a real database server.
+    url: jdbc:h2:file:./data/talenttrack;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that the entities match it.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        # Loads the skills of a whole result page in one query instead of one query per candidate (N+1).
+        default_batch_fetch_size: 50
+  flyway:
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+
+app:
+  # Users for HTTP Basic auth. Override the passwords with environment variables outside local development:
+  #   APP_SECURITY_RECRUITER_PASSWORD / APP_SECURITY_VIEWER_PASSWORD
+  security:
+    recruiter-password: ${APP_SECURITY_RECRUITER_PASSWORD:recruiter123}
+    viewer-password: ${APP_SECURITY_VIEWER_PASSWORD:viewer123}
+  # Inserts a handful of sample candidates when the database is empty, so the app is usable straight away.
+  demo-data:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  pattern:
+    # Every log line carries the request id, so all lines of one request can be found together.
+    level: "%5p [%X{requestId:-}]"
+  level:
+    com.talenttrack: INFO

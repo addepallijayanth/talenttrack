@@ -1,0 +1,8 @@
+# Activate with: --spring.profiles.active=postgres (see compose.yaml for a local PostgreSQL)
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/talenttrack}
+    username: ${DB_USERNAME:talenttrack}
+    password: ${DB_PASSWORD:talenttrack}
+    hikari:
+      maximum-pool-size: 20

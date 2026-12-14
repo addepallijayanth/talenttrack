@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6fa; color: #1d2433; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f4bd8; color: #fff; }
+header h1 { margin: 0; font-size: 20px; }
+main { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.narrow { max-width: 380px; margin: 60px auto; padding: 24px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4a5568; margin-bottom: 12px; }
+input, select { padding: 8px 10px; border: 1px solid #cbd2e0; border-radius: 6px; font: inherit; color: inherit; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #1f4bd8; color: #fff; font: inherit; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+button.secondary { background: #e3e8f2; color: #1d2433; }
+button.danger { background: #d93636; }
+button.link { background: none; color: #fff; text-decoration: underline; padding: 0 0 0 8px; }
+button:disabled { opacity: .5; cursor: default; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.filters input { width: 130px; }
+.filters .grow { flex: 1; min-width: 220px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; }
+table { width: 100%; border-collapse: collapse; overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #edf0f5; font-size: 14px; vertical-align: top; }
+th { background: #f9fafc; font-size: 12px; text-transform: uppercase; color: #6b7487; }
+td small { color: #6b7487; }
+td.actions { white-space: nowrap; text-align: right; }
+td.actions button { padding: 4px 10px; font-size: 13px; margin-left: 4px; }
+.tag { display: inline-block; background: #eef2ff; color: #3446a8; border-radius: 10px; padding: 1px 8px; margin: 1px; font-size: 12px; }
+.status { font-size: 12px; font-weight: 600; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 16px 0; }
+.error { color: #c53030; font-size: 14px; }
+.hint { font-size: 12px; color: #6b7487; }
+dialog { border: 0; border-radius: 10px; padding: 24px; width: min(720px, 95vw); }
+dialog::backdrop { background: rgba(20, 25, 40, .45); }
+dialog .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
+body.read-only .write-only { display: none; }

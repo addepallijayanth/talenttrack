@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TalentTrack</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+    <h1>TalentTrack</h1>
+    <div id="session">
+        <span id="whoami"></span>
+        <button id="logout" class="link" hidden>Log out</button>
+    </div>
+</header>
+
+<main>
+    <!-- Login -->
+    <section id="login-view" class="card narrow">
+        <h2>Sign in</h2>
+        <form id="login-form">
+            <label>Username <input name="username" autocomplete="username" required value="recruiter"></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <button type="submit">Sign in</button>
+            <p class="hint">Demo users: <b>recruiter</b> / recruiter123 (full access), <b>viewer</b> / viewer123 (read only)</p>
+            <p class="error" id="login-error"></p>
+        </form>
+    </section>
+
+    <!-- Search + results -->
+    <section id="app-view" hidden>
+        <form id="search-form" class="card filters">
+            <input name="q" placeholder="Search name, email, title, company, skill..." class="grow">
+            <select name="status" title="Status">
+                <option value="">Any status</option>
+                <option>NEW</option><option>SCREENING</option><option>INTERVIEWING</option>
+                <option>OFFERED</option><option>HIRED</option><option>REJECTED</option>
+            </select>
+            <input name="skills" placeholder="Skills (all of): java, aws">
+            <input name="location" placeholder="Location">
+            <input name="minExperience" type="number" min="0" max="60" placeholder="Min yrs">
+            <input name="maxExperience" type="number" min="0" max="60" placeholder="Max yrs">
+            <select name="sort">
+                <option value="createdAt,desc">Newest first</option>
+                <option value="lastName,asc;firstName,asc">Name A-Z</option>
+                <option value="yearsOfExperience,desc">Most experience</option>
+                <option value="updatedAt,desc">Recently updated</option>
+            </select>
+            <button type="submit">Search</button>
+            <button type="button" id="reset" class="secondary">Reset</button>
+        </form>
+
+        <div class="toolbar">
+            <span id="summary"></span>
+            <button id="add" class="write-only">+ Add candidate</button>
+        </div>
+        <p class="error" id="list-error"></p>
+
+        <table class="card">
+            <thead>
+            <tr><th>Name</th><th>Title / Company</th><th>Location</th><th>Exp</th><th>Status</th><th>Skills</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+
+        <div class="pager">
+            <button id="prev" class="secondary">&larr; Prev</button>
+            <span id="page-info"></span>
+            <button id="next" class="secondary">Next &rarr;</button>
+        </div>
+    </section>
+</main>
+
+<!-- Create / edit -->
+<dialog id="editor">
+    <!-- novalidate: the API is the single source of truth for validation; its messages are shown below. -->
+    <form id="candidate-form" method="dialog" novalidate>
+        <h2 id="editor-title">Add candidate</h2>
+        <div class="grid">
+            <label>First name* <input name="firstName" maxlength="100"></label>
+            <label>Last name* <input name="lastName" maxlength="100"></label>
+            <label>Email* <input name="email" type="email" maxlength="254"></label>
+            <label>Phone <input name="phone" maxlength="20"></label>
+            <label>Location <input name="location" maxlength="100"></label>
+            <label>Years of experience* <input name="yearsOfExperience" type="number" min="0" max="60"></label>
+            <label>Current title <input name="currentTitle" maxlength="150"></label>
+            <label>Current company <input name="currentCompany" maxlength="150"></label>
+            <label>Status
+                <select name="status">
+                    <option>NEW</option><option>SCREENING</option><option>INTERVIEWING</option>
+                    <option>OFFERED</option><option>HIRED</option><option>REJECTED</option>
+                </select>
+            </label>
+            <label>Skills (comma separated) <input name="skills"></label>
+        </div>
+        <ul class="error" id="form-errors"></ul>
+        <div class="actions">
+            <button type="button" id="cancel" class="secondary">Cancel</button>
+            <button type="submit" id="save">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    # In-memory database per test run; the same Flyway migrations run against it.
+    url: jdbc:h2:mem:talenttrack-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+
+app:
+  security:
+    recruiter-password: recruiter-test
+    viewer-password: viewer-test
+  demo-data:
+    enabled: false
