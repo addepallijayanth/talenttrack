@@ -10,7 +10,7 @@ and checked the result by building, testing and using the app myself. I can expl
 
 | Phase | How AI helped |
 |---|---|
-| Understanding the brief | Turned the assignment PDF into a checklist (CRUD, search, multi-criteria filter, errors, persistence, tests, docs, scaling) that I used to check coverage at the end. |
+| Understanding the brief | Understanding the assignment into a checklist (CRUD, search, multi-criteria filter, errors, persistence, tests, docs, scaling) that I used to check coverage at the end. |
 | Design | Discussed options: framework, database, search approach, API shape, concurrency handling. I picked the ones in `DESIGN.md` §11. |
 | Code generation | Drafted the entity, Flyway migration, DTOs, service, specifications, controller, error handler, security config and the small web page. |
 | Tests | Drafted unit, integration and HTTP tests from a list of behaviours I wanted proven, including edge cases (wildcards, duplicate rows, races). |
